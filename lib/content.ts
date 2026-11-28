@@ -33,7 +33,7 @@ export const site = {
   title: "오렌지애드컴퍼니 | 양주 간판 · 현수막 · 인쇄물 제작 시공",
   // 검색 결과 설명 (80~120자 권장)
   description:
-    "경기 양주 간판 제작·시공 전문 오렌지애드컴퍼니. LED 채널간판·갈바간판·어닝부터 현수막·전단지·명함까지 한 곳에서 같은 톤으로. 전국 방문·출장 상담, 매일 20시까지 상담.",
+    "경기 양주 간판 제작·시공 전문 오렌지애드컴퍼니. LED 채널간판·갈바간판·어닝부터 현수막·전단지·명함까지 한 곳에서 같은 톤으로. 전국 방문·출장 상담, 매일 18시까지 상담.",
   // 카카오톡·SNS 공유 시 제목/설명 (짧고 행동을 유도하게)
   shareTitle: "간판 · 현수막 · 인쇄물, 한 곳에서 한 번에 | 오렌지애드컴퍼니",
   shareDescription: "지나가던 손님이 문을 열게 만드는 간판. 사진만 보내도 견적 상담해 드려요.",
@@ -74,11 +74,11 @@ export const site = {
 };
 
 export const contact = {
-  phone: "0507-1318-5039",
-  tel: "tel:050713185039",
+  phone: "010-2416-5009",
+  tel: "tel:01024165009",
   talktalk: "https://talk.naver.com/ct/w5zko2?frm=mnmb&frm=nmb_detail#nafullscreen", // 네이버 톡톡 상담
   kakao: "https://open.kakao.com/o/s9Texbmf", // 카카오톡 상담 채팅
-  hours: "매일 09:00 – 20:00",
+  hours: "매일 09:00 – 18:00",
   email: "blue1170@naver.com",
 };
 
@@ -97,7 +97,7 @@ export const business = {
   addressParts: { region: "경기도", locality: "양주시", street: "고원2나길 40 1층" },
   // 방문·출장 상담 주요 지역 (검색엔진·AI가 서비스 지역을 이해하는 데 사용)
   areaServed: ["양주", "의정부", "동두천", "서울", "경기", "인천", "전국"], // 시공사례 지역 기준
-  openingHours: { opens: "09:00", closes: "20:00" }, // 매일
+  openingHours: { opens: "09:00", closes: "18:00" }, // 매일
 };
 
 export const nav = [
@@ -122,7 +122,7 @@ export const hero = {
     { icon: Headset, label: "방문 · 출장 상담" },
     { icon: MapPin, label: "전국 권역 상담" },
     { icon: IdCard, label: "간판부터 명함까지" },
-    { icon: Clock, label: "20시까지 상담" },
+    { icon: Clock, label: "18시까지 상담" },
   ] satisfies { icon: LucideIcon; label: string }[],
 };
 

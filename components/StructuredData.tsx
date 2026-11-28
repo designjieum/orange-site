@@ -5,7 +5,7 @@ export function StructuredData() {
   const abs = (path: string) => `${site.url}${path}`;
   const businessId = `${site.url}/#business`;
   const websiteId = `${site.url}/#website`;
-  const phoneIntl = `+82-${contact.phone.slice(1)}`; // 0507-… → +82-507-…
+  const phoneIntl = `+82-${contact.phone.slice(1)}`; // 010-… → +82-10-…
 
   const jsonLd = {
     "@context": "https://schema.org",
