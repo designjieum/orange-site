@@ -228,12 +228,12 @@ export const worries = {
     {
       no: "Q2",
       question: "얼마나 걸려요?",
-      answer: "[확인 필요: 보통 제작·시공 기간]",
+      answer: "보통 디자인 확정 후 3~5일이면 제작·시공까지 끝나요.",
     },
     {
       no: "Q3",
       question: "지금 간판 다시 쓸 수 있어요?",
-      answer: "[확인 필요: 기존 간판 재사용 가능 조건]",
+      answer: "틀 상태가 괜찮으면 재사용해서 비용을 아낄 수 있어요. 사진으로 바로 확인해 드려요.",
     },
   ],
   more: { label: "질문 더 보기", href: "/faq" },
@@ -318,7 +318,7 @@ export const colorCheck = {
   steps: [
     { no: "01", text: "가게 로고와 인테리어 색을 먼저 확인해요." },
     { no: "02", text: "실제 시트 색상 견본을 대보고 가장 가까운 색을 골라요." },
-    { no: "03", text: "[확인 필요: 색상 확인의 세 번째 단계]" },
+    { no: "03", text: "샘플링한 색으로 협의해서 제작해요." },
   ],
   image: {
     desktop: { src: "/images/home/color-bg.webp", width: 2400, height: 1350 },
@@ -336,7 +336,7 @@ export const processSummary = {
   // 문구는 사장님 확정본 (2026-12-13)
   steps: [
     { no: "01", icon: "consult", title: "상담 · 견적", text: "전화나 사진으로 간편하게 상담하고 예상 견적을 받아보세요." },
-    { no: "02", icon: "measure", title: "현장 실측", text: "필요한 경우 직접 방문해 정확한 크기와 설치 환경을 확인합니다." },
+    { no: "02", icon: "measure", title: "현장 실측", text: "계약 진행 후 직접 방문해 정확한 크기와 설치 환경을 확인합니다." },
     { no: "03", icon: "design", title: "디자인 시안", text: "업종과 거리 환경을 고려한 시안을 만들고 원하실 때까지 수정합니다." },
     { no: "04", icon: "make", title: "제작", text: "확정된 시안으로 꼼꼼하게 제작하고 진행 상황을 공유합니다." },
     { no: "05", icon: "install", title: "시공 · A/S", text: "안전하게 설치하고, 시공 후에도 문제가 생기면 바로 달려갑니다." },
@@ -345,11 +345,12 @@ export const processSummary = {
 
 /* ---------- 지역 페이지 상단 소개 (지역 페이지 만들 때 사용) ---------- */
 export const regionIntros: Record<RegionKey, string> = {
-  yangju: "사무실이 있는 곳이에요. 경기 양주시 고원2나길 40.",
-  dongducheon: "[확인 필요: 동두천 소개 한 줄]",
-  namyangju: "[확인 필요: 남양주 소개 한 줄]",
-  guri: "[확인 필요: 구리 소개 한 줄]",
-  uijeongbu: "[확인 필요: 의정부 소개 한 줄]",
+  // 사장님 확인 답변(FAQ)에 있는 사실만 사용. 지역마다 다른 장점을 앞세운다
+  yangju: "양주 고원2나길 사무실로 직접 오셔서 상담받을 수 있어요. 오시기 전에 전화나 카톡으로 시간만 맞춰주세요.",
+  dongducheon: "양주 사무실과 맞닿은 동네예요. 오픈 날짜가 급해도 일정부터 바로 확인해 드리고, 현수막은 디자인 확정 후 당일 출고도 가능해요.",
+  namyangju: "가게 정면 사진만 보내주시면 무료로 예상 견적을 드려요. 디자인 확정 후 보통 3~5일이면 제작부터 시공까지 끝나요.",
+  guri: "지금 간판 틀이 괜찮다면 천갈이로 비용을 아낄 수 있어요. 새 간판보다 훨씬 저렴하고, 상호 변경이 하루 만에 끝나요.",
+  uijeongbu: "양주와 바로 붙어 있어, 시공 후 문제가 생겨도 바로 달려가요. LED·전원 쪽은 1년간 무상 점검해 드려요.",
 };
 
 /* ---------- 메인 · 마지막 CTA ---------- */
@@ -368,15 +369,13 @@ export const footer = {
     { label: "상호", value: business.companyName },
     { label: "대표", value: business.ceo },
     { label: "사업자등록번호", value: business.registrationNo },
-    { label: "주소", value: business.address },
     { label: "이메일", value: contact.email, href: `mailto:${contact.email}` },
+    { label: "주소", value: business.address },
   ],
-  contactTitle: "상담",
-  cta: { label: "카톡 견적", href: "/contact" },
-  hoursLabel: "상담 시간",
   areasTitle: "시공 지역",
+  // 지역 페이지가 없는 넓은 지역 (링크 없이 표기)
+  areasExtra: "서울 · 경기 · 인천 · 전국 출장 상담",
   privacy: { label: "개인정보처리방침", href: "/privacy" },
-  sheet: "SHEET 01 / 01",
   copyright: `© ${business.companyName}`,
 };
 
@@ -564,7 +563,7 @@ export const privacyPage = {
           head: ["받는 곳", "국가", "옮기는 항목", "시기와 방법", "보관 기간"],
           rows: [
             [
-              "Cloudflare, Inc.\n[확인 필요: 개인정보 문의 연락처]",
+              "Cloudflare, Inc.\n개인정보 문의: privacyquestions@cloudflare.com\n전화: +82 70 4515 6893",
               "아시아·태평양 지역 (Cloudflare 데이터베이스 APAC 지역. 구체적인 국가는 Cloudflare가 정함)",
               "양식에 적은 모든 항목",
               "양식 버튼을 누를 때 암호화된 통신(HTTPS)으로 전송",
@@ -655,25 +654,25 @@ export const faqCategories: { key: FaqCategory; name: string }[] = [
 export type Faq = { id: string; category: FaqCategory; q: string; a: string };
 export const faqs: Faq[] = [
   { id: "estimate-how", category: "estimate", q: "간판 견적은 어떻게 받나요?", a: "가게 정면 사진과 원하는 위치를 카톡으로 보내주시면, 그날 예상 견적을 안내해 드려요." },
-  { id: "estimate-fee", category: "estimate", q: "간판 견적 받는 데 비용이 드나요?", a: "[확인 필요: 견적 비용 여부]" },
+  { id: "estimate-fee", category: "estimate", q: "간판 견적 받는 데 비용이 드나요?", a: "견적은 무료예요. 사진만 보내주시면 예상 견적부터 안내해 드려요." },
   { id: "estimate-price", category: "estimate", q: "간판 가격은 대략 얼마인가요?", a: "크기·종류·설치 높이에 따라 달라져서, 사진을 보고 정확하게 알려드려요." },
-  { id: "estimate-measure", category: "estimate", q: "현장 실측도 와주시나요?", a: "[확인 필요: 실측 비용·가능 지역]" },
+  { id: "estimate-measure", category: "estimate", q: "현장 실측도 와주시나요?", a: "네, 계약 진행 후 방문해서 실측해요. 그 전에는 현장 사진으로 견적을 드리는데, 실측 후에도 크게 차이 나지 않아요." },
   { id: "estimate-reply", category: "estimate", q: "문의하면 답장은 언제 오나요?", a: "보내주신 날 회신해 드려요. 현장 작업 중이면 그날 저녁에 연락드려요." },
-  { id: "schedule-period", category: "schedule", q: "간판 제작 기간은 얼마나 걸리나요?", a: "[확인 필요: 종류별 제작 기간]" },
-  { id: "schedule-rush", category: "schedule", q: "오픈 날짜가 얼마 안 남았는데 가능할까요?", a: "[확인 필요: 급한 일정 대응 방식]" },
-  { id: "schedule-banner", category: "schedule", q: "현수막은 주문하면 언제 받을 수 있나요?", a: "[확인 필요: 현수막 제작 기간]" },
-  { id: "existing-reuse", category: "existing", q: "기존 간판을 재사용할 수 있나요?", a: "[확인 필요: 재사용 가능 조건]" },
-  { id: "existing-refacing", category: "existing", q: "간판 천갈이는 뭔가요?", a: "간판 틀은 그대로 두고 앞면의 천이나 시트만 새로 바꾸는 방법이에요. [확인 필요: 장점 한 줄]" },
-  { id: "existing-removal", category: "existing", q: "기존 간판 철거도 해주시나요?", a: "[확인 필요: 철거 가능 여부]" },
-  { id: "kind-channel-galva", category: "kind", q: "채널간판과 갈바간판은 뭐가 다른가요?", a: "채널간판은 글자마다 따로 만든 입체 간판이고, 갈바간판은 판 위에 글자를 올린 형태예요. [확인 필요: 사장님 설명 방식]" },
+  { id: "schedule-period", category: "schedule", q: "간판 제작 기간은 얼마나 걸리나요?", a: "보통 디자인 확정 후 3~5일이면 제작·시공까지 끝나요. 채널간판은 3~7일 정도 걸려요." },
+  { id: "schedule-rush", category: "schedule", q: "오픈 날짜가 얼마 안 남았는데 가능할까요?", a: "일정 알려주시면 맞춰드릴 수 있는지 바로 확인해 드려요. 현수막·천갈이는 빠르게 가능해요." },
+  { id: "schedule-banner", category: "schedule", q: "현수막은 주문하면 언제 받을 수 있나요?", a: "디자인 확정 후 당일 출고, 늦어도 1~2일이면 받으실 수 있어요. 설치까지 원하시면 날짜 맞춰 방문해 드려요." },
+  { id: "existing-reuse", category: "existing", q: "기존 간판을 재사용할 수 있나요?", a: "틀 상태가 괜찮으면 재사용해서 비용을 아낄 수 있어요. 사진 보내주시면 가능 여부를 바로 알려드려요." },
+  { id: "existing-refacing", category: "existing", q: "간판 천갈이는 뭔가요?", a: "간판 틀은 그대로 두고 앞면의 천이나 시트만 새로 바꾸는 방법이에요. 새 간판보다 훨씬 저렴하고, 하루 만에 상호 변경이 끝나요." },
+  { id: "existing-removal", category: "existing", q: "기존 간판 철거도 해주시나요?", a: "네, 기존 간판 철거부터 새 간판 설치까지 한 번에 해드려요." },
+  { id: "kind-channel-galva", category: "kind", q: "채널간판과 갈바간판은 뭐가 다른가요?", a: "채널간판은 글자 하나하나를 입체로 만들어 밤에 빛나는 간판이고, 갈바간판은 판 위에 글자를 올린 깔끔한 간판이에요. 업종과 예산에 맞게 추천해 드려요." },
   { id: "kind-awning-color", category: "kind", q: "어닝 색을 간판 색과 맞출 수 있나요?", a: "시공 전에 실제 색상 견본을 대보고 확인해요." },
-  { id: "kind-draft", category: "kind", q: "디자인 시안도 만들어 주시나요?", a: "[확인 필요: 시안 제공·수정 횟수]" },
-  { id: "kind-permit", category: "kind", q: "간판 설치하려면 허가가 필요한가요?", a: "[확인 필요: 신고·허가 대행 여부]" },
-  { id: "kind-as", category: "kind", q: "간판 A/S도 해주시나요?", a: "[확인 필요: A/S 범위와 기간]" },
-  { id: "print-only", category: "print", q: "전단지나 명함만 따로 주문해도 되나요?", a: "[확인 필요: 인쇄물 단독 주문 여부]" },
+  { id: "kind-draft", category: "kind", q: "디자인 시안도 만들어 주시나요?", a: "네, 시안을 만들어 드리고 마음에 드실 때까지 수정해 드려요." },
+  { id: "kind-permit", category: "kind", q: "간판 설치하려면 허가가 필요한가요?", a: "간판 크기와 위치에 따라 신고가 필요할 수 있어요. 필요한 서류와 절차는 상담 때 안내해 드려요." },
+  { id: "kind-as", category: "kind", q: "간판 A/S도 해주시나요?", a: "네, 시공 후 문제가 생기면 바로 달려갑니다. LED·전원 쪽은 1년간 무상 점검해 드려요." },
+  { id: "print-only", category: "print", q: "전단지나 명함만 따로 주문해도 되나요?", a: "네, 명함·전단지·스티커만 따로도 주문하실 수 있어요." },
   { id: "print-match", category: "print", q: "간판이랑 명함 디자인을 같이 맞출 수 있나요?", a: "간판과 같은 색과 로고로 명함·전단지·스티커까지 맞춰 드려요." },
-  { id: "area-range", category: "area", q: "어느 지역까지 시공하시나요?", a: "양주·동두천·남양주·구리·의정부를 중심으로, 서울·경기·인천도 상담 후 출장 가능해요. [확인 필요: 범위]" },
-  { id: "area-visit", category: "area", q: "양주 사무실로 직접 방문해도 되나요?", a: "[확인 필요: 방문 상담 가능 여부]" },
+  { id: "area-range", category: "area", q: "어느 지역까지 시공하시나요?", a: "양주·동두천·남양주·구리·의정부를 중심으로, 서울·경기·인천과 전국 어디든 상담 후 출장 가능해요." },
+  { id: "area-visit", category: "area", q: "양주 사무실로 직접 방문해도 되나요?", a: "네, 방문 상담 가능해요. 오시기 전에 전화나 카톡으로 시간만 맞춰주세요." },
 ];
 
 /* ---------- 서비스 상세 /services/[종류] ---------- */
@@ -798,11 +797,11 @@ export const processPage = {
   timeLabel: "걸리는 시간",
   // 설명(text)은 메인 요약과 같은 사장님 확정본. 할 일은 확정본을 나눠 쓴 것
   steps: [
-    { owner: "가게 정면 사진을 카톡으로 보내주세요.", us: "사진을 보고 예상 견적을 알려드려요.", time: "[확인 필요: 회신까지]" },
-    { owner: "방문 가능한 날짜만 알려주세요.", us: "직접 가서 크기와 설치 환경을 확인해요.", time: "[확인 필요: 실측 소요]" },
-    { owner: "시안을 보고 고칠 점을 말씀해 주세요.", us: "원하실 때까지 시안을 고쳐요.", time: "[확인 필요: 시안 기간]" },
-    { owner: "확정된 시안만 확인해 주세요.", us: "제작하면서 진행 상황을 알려드려요.", time: "[확인 필요: 제작 기간]" },
-    { owner: "설치 날 가게 앞 자리만 비워 주세요.", us: "안전하게 설치하고, 문제가 생기면 바로 가요.", time: "[확인 필요: 시공 소요]" },
+    { owner: "가게 정면 사진을 카톡으로 보내주세요.", us: "사진을 보고 예상 견적을 알려드려요.", time: "사진 받으면 바로" },
+    { owner: "방문 가능한 날짜만 알려주세요.", us: "계약 후 직접 가서 크기와 설치 환경을 확인해요.", time: "계약 진행 후" },
+    { owner: "시안을 보고 고칠 점을 말씀해 주세요.", us: "원하실 때까지 시안을 고쳐요.", time: "1~2일" },
+    { owner: "확정된 시안만 확인해 주세요.", us: "제작하면서 진행 상황을 알려드려요.", time: "3~5일" },
+    { owner: "설치 날 가게 앞 자리만 비워 주세요.", us: "안전하게 설치하고, 문제가 생기면 바로 가요.", time: "하루" },
   ],
   draftImage: {
     src: "/images/process/design-draft.webp",
@@ -885,7 +884,7 @@ export const regionPage = {
   faqTitle: "자주 묻는 질문",
   faqs: (name: string): Faq[] => [
     { id: "region-estimate", category: "area", q: `${name}에서도 사진으로 견적을 받을 수 있나요?`, a: "가게 정면 사진과 원하는 위치를 카톡으로 보내주시면, 그날 예상 견적을 안내해 드려요." },
-    { id: "region-measure", category: "area", q: `${name} 간판 현장 실측도 와주시나요?`, a: `[확인 필요: ${name} 실측 방문 여부·비용]` },
+    { id: "region-measure", category: "area", q: `${name} 간판 현장 실측도 와주시나요?`, a: "네, 계약 진행 후 방문해서 실측해요. 그 전에는 현장 사진으로 견적을 드려요." },
   ],
   band: {
     title: (name: string) => `${name}에서 간판을 준비하고 계신가요?`,
