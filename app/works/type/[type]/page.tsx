@@ -7,6 +7,7 @@ import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { DynamicHtml } from "@/components/DynamicHtml";
 import { typeWorksHtml } from "@/lib/works-html";
 import { seedWorks, services, typePage as tp, workDetail as wd, workTitle, workTypes, type WorkTypeKey } from "@/lib/content";
+import { og } from "@/lib/og";
 
 const hover = "duration-(--duration-hover) ease-(--ease-snap)";
 
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     alternates: { canonical: `/works/type/${t.key}` },
-    openGraph: { title, description, url: `/works/type/${t.key}`, ...(items[0] && { images: [items[0].image.src] }) },
+    openGraph: og({ title, description, url: `/works/type/${t.key}`, ...(items[0] && { images: [items[0].image.src] }) }),
   };
 }
 

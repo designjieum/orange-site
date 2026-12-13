@@ -5,6 +5,9 @@ import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { MobileBar } from "@/components/layout/MobileBar";
 import { site } from "@/lib/content";
+import { ogImage } from "@/lib/og";
+import { JsonLd } from "@/components/JsonLd";
+import { siteGraph } from "@/lib/structured-data";
 import "./globals.css";
 
 // 치수 숫자 · 영문 라벨 전용 (한글은 Pretendard)
@@ -15,7 +18,6 @@ const plexMono = IBM_Plex_Mono({
   variable: "--font-plex-mono",
 });
 
-const ogImage = { url: site.ogImage.src, width: 1200, height: 630, alt: site.ogImage.alt, type: "image/jpeg" };
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -55,12 +57,8 @@ export const metadata: Metadata = {
     description: site.shareDescription,
     images: [ogImage],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: site.shareTitle,
-    description: site.shareDescription,
-    images: [ogImage],
-  },
+  // 제목·설명·이미지는 페이지별 og 태그를 그대로 쓴다 (여기서 지정하면 모든 페이지가 홈 제목으로 고정됨)
+  twitter: { card: "summary_large_image" },
   verification: {
     ...(site.verification.google && { google: site.verification.google }),
     ...(site.verification.naver && { other: { "naver-site-verification": site.verification.naver } }),
@@ -82,6 +80,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
       </head>
       <body className="font-sans antialiased">
+        <JsonLd data={siteGraph()} />
         <MotionProvider>
           <Header />
           <main>{children}</main>

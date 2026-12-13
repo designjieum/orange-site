@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { QuoteForm } from "@/components/forms/QuoteForm";
 import { contactPage } from "@/lib/content";
+import { og } from "@/lib/og";
 
 export const metadata: Metadata = {
   title: contactPage.meta.title,
   description: contactPage.meta.description,
   alternates: { canonical: "/contact" },
-  openGraph: { title: contactPage.meta.title, description: contactPage.meta.description, url: "/contact" },
+  openGraph: og({ title: contactPage.meta.title, description: contactPage.meta.description, url: "/contact" }),
 };
 
 export default function ContactPage() {

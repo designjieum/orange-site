@@ -11,6 +11,9 @@ import { DynamicHtml } from "@/components/DynamicHtml";
 import { serviceWorksHtml } from "@/lib/works-html";
 import { hasPublicFile } from "@/lib/assets";
 import { faqs, seedWorks, serviceDetails, servicePage as sp, services, type ServiceKey } from "@/lib/content";
+import { og } from "@/lib/og";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbLd, faqLd, serviceLd } from "@/lib/structured-data";
 
 const hover = "duration-(--duration-hover) ease-(--ease-snap)";
 const WORKS_LIMIT = 6;
@@ -31,14 +34,20 @@ function find(type: string) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const found = find((await params).type);
   if (!found) return {};
-  const { service } = found;
+  const { service, detail } = found;
+  const image = hasPublicFile(detail.image.src) ? detail.image : null;
   const title = sp.meta.title(service.name);
   const description = sp.meta.description(service.name, service.summary);
   return {
     title,
     description,
     alternates: { canonical: `/services/${service.key}` },
-    openGraph: { title, description, url: `/services/${service.key}` },
+    openGraph: og({
+      title,
+      description,
+      url: `/services/${service.key}`,
+      ...(image && { images: [{ url: image.src, width: image.width, height: image.height, alt: image.alt }] }),
+    }),
   };
 }
 
@@ -54,6 +63,9 @@ export default async function ServicePage({ params }: Props) {
 
   return (
     <>
+      <JsonLd data={serviceLd(service, imageReady ? detail.image.src : undefined)} />
+      <JsonLd data={breadcrumbLd([{ label: sp.breadcrumbRoot.label, href: sp.breadcrumbRoot.href }, { label: service.name }])} />
+      {faqItems.length > 0 && <JsonLd data={faqLd(faqItems)} />}
       {/* ① 히어로: 40:60, 사진은 오른쪽 화면 끝까지 */}
       <section aria-labelledby="service-title" className="relative overflow-hidden border-b border-ink/15">
         <div className="container-x grid lg:min-h-[min(44rem,calc(100svh-var(--spacing-header)))] lg:grid-cols-12">

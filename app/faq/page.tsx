@@ -2,31 +2,26 @@ import type { Metadata } from "next";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { FaqAccordion } from "@/components/ui/FaqAccordion";
 import { faqCategories, faqPage as fp, faqs } from "@/lib/content";
+import { og } from "@/lib/og";
+import { JsonLd } from "@/components/JsonLd";
+import { faqLd } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
   title: fp.meta.title,
   description: fp.meta.description,
   alternates: { canonical: "/faq" },
-  openGraph: { title: fp.meta.title, description: fp.meta.description, url: "/faq" },
+  openGraph: og({ title: fp.meta.title, description: fp.meta.description, url: "/faq" }),
 };
 
 const hover = "duration-(--duration-hover) ease-(--ease-snap)";
 
-// 검색엔진용 FAQ 구조화 데이터: 답이 확정된 질문만 넣는다
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faqs
-    .filter((f) => !f.a.includes("[확인 필요"))
-    .map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-};
 
 export default function FaqPage() {
   const groups = faqCategories.map((c) => ({ ...c, items: faqs.filter((f) => f.category === c.key) })).filter((g) => g.items.length);
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <JsonLd data={faqLd()} />
       <section aria-labelledby="faq-page-title" className="pt-12 pb-16 md:pt-20 md:pb-24">
         <div className="container-x">
           <header className="max-w-[44rem]">

@@ -5,6 +5,7 @@ import { CtaBand } from "@/components/sections/CtaBand";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { FaqAccordion } from "@/components/ui/FaqAccordion";
 import { DynamicHtml } from "@/components/DynamicHtml";
+import { og } from "@/lib/og";
 import {
   regionIntros,
   regionName,
@@ -46,7 +47,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: { absolute: t.title },
       description: t.desc,
       alternates: { canonical: `/works/${t.id}` },
-      openGraph: { title: t.title, description: t.desc, url: `/works/${t.id}`, images: [`/${t.img}`] },
+      openGraph: og({ title: t.title, description: t.desc, url: `/works/${t.id}`, images: [`/${t.img}`] }),
     };
   }
   if (r.kind === "region") {
@@ -58,7 +59,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title,
       description,
       alternates: { canonical: `/works/${r.key}` },
-      openGraph: { title, description, url: `/works/${r.key}`, ...(items[0] && { images: [items[0].image.src] }) },
+      openGraph: og({ title, description, url: `/works/${r.key}`, ...(items[0] && { images: [items[0].image.src] }) }),
 
     };
   }
@@ -68,7 +69,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: { absolute: title },
     description,
     alternates: { canonical: `/works/${w.id}` },
-    openGraph: { title, description, url: `/works/${w.id}`, images: [w.image.src] },
+    openGraph: og({ title, description, url: `/works/${w.id}`, images: [w.image.src] }),
   };
 }
 

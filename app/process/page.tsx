@@ -4,12 +4,15 @@ import { CtaBand } from "@/components/sections/CtaBand";
 import { ProcessSteps } from "@/components/sections/ProcessSteps";
 import { hasPublicFile } from "@/lib/assets";
 import { processPage as pp, processSummary } from "@/lib/content";
+import { og } from "@/lib/og";
+import { JsonLd } from "@/components/JsonLd";
+import { howToLd } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
   title: pp.meta.title,
   description: pp.meta.description,
   alternates: { canonical: "/process" },
-  openGraph: { title: pp.meta.title, description: pp.meta.description, url: "/process" },
+  openGraph: og({ title: pp.meta.title, description: pp.meta.description, url: "/process" }),
 };
 
 export default function ProcessPage() {
@@ -35,6 +38,7 @@ export default function ProcessPage() {
 
   return (
     <>
+      <JsonLd data={howToLd(pp.title, pp.meta.description, steps)} />
       <section aria-labelledby="process-title" className="pt-12 pb-16 md:pt-20 md:pb-24">
         <div className="container-x">
           <header className="max-w-[44rem]">

@@ -4,12 +4,13 @@ import { ArrowRight } from "lucide-react";
 import { ServiceIcon } from "@/components/brand/ServiceIcon";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { serviceDetails, services, servicesIndex as si } from "@/lib/content";
+import { og } from "@/lib/og";
 
 export const metadata: Metadata = {
   title: si.meta.title,
   description: si.meta.description,
   alternates: { canonical: "/services" },
-  openGraph: { title: si.meta.title, description: si.meta.description, url: "/services" },
+  openGraph: og({ title: si.meta.title, description: si.meta.description, url: "/services" }),
 };
 
 const hover = "duration-(--duration-hover) ease-(--ease-snap)";

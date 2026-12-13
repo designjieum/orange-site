@@ -3,12 +3,13 @@ import { CtaBand } from "@/components/sections/CtaBand";
 import { DynamicHtml } from "@/components/DynamicHtml";
 import { seedWorks, worksPage as wp } from "@/lib/content";
 import { browserHtml } from "@/lib/works-html";
+import { og } from "@/lib/og";
 
 export const metadata: Metadata = {
   title: wp.meta.title,
   description: wp.meta.description,
   alternates: { canonical: "/works" },
-  openGraph: { title: wp.meta.title, description: wp.meta.description, url: "/works" },
+  openGraph: og({ title: wp.meta.title, description: wp.meta.description, url: "/works" }),
 };
 
 export default function WorksPage() {

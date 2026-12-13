@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbLd } from "@/lib/structured-data";
 
 const hover = "duration-(--duration-hover) ease-(--ease-snap)";
 
@@ -7,6 +9,7 @@ const hover = "duration-(--duration-hover) ease-(--ease-snap)";
 export function Breadcrumb({ items }: { items: { label: string; href?: string }[] }) {
   return (
     <nav aria-label="현재 위치">
+      <JsonLd data={breadcrumbLd(items)} />
       <ol className="flex flex-wrap items-center gap-1 text-[0.875rem] text-ink/65">
         {items.map((it, i) => (
           <li key={`${it.label}-${i}`} className="flex items-center gap-1">

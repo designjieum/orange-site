@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { privacyPage, type PolicyBlock } from "@/lib/content";
+import { og } from "@/lib/og";
 
 export const metadata: Metadata = {
   title: privacyPage.meta.title,
   description: privacyPage.meta.description,
   alternates: { canonical: "/privacy" },
-  openGraph: { title: privacyPage.meta.title, description: privacyPage.meta.description, url: "/privacy" },
+  openGraph: og({ title: privacyPage.meta.title, description: privacyPage.meta.description, url: "/privacy" }),
 };
 
 const hover = "duration-(--duration-hover) ease-(--ease-snap)";
