@@ -47,5 +47,5 @@ next-env.d.ts
 /qa
 
 # Cloudflare 로컬 개발
-/.wrangler
+.wrangler/
 .dev.vars

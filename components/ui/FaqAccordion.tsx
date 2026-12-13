@@ -54,7 +54,7 @@ export function FaqAccordion({ items, headingLevel = 3 }: { items: Faq[]; headin
               className={`grid transition-[grid-template-rows] duration-300 ease-(--ease-out-expo) ${isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
             >
               <div className="overflow-hidden" inert={!isOpen}>
-                <p className="max-w-[40em] pr-9 pb-6 pl-8 text-body leading-[1.75] text-pretty break-keep text-ink/80">{item.a}</p>
+                <p className="pb-6 pl-8 text-body leading-[1.75] text-pretty break-keep text-ink/80">{item.a}</p>
               </div>
             </div>
           </li>

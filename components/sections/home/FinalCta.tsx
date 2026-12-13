@@ -28,13 +28,13 @@ export function FinalCta() {
             </h2>
             <p className="mt-5 max-w-[30rem] text-body text-pretty break-keep text-paper/80 md:text-lead">{finalCta.description}</p>
 
-            <div className="mt-10 flex flex-col gap-3">
+            <div className="@container mt-10 flex flex-col gap-3">
               <p className="text-label font-semibold tracking-[0.04em] text-teal">{finalCta.proofLabel}</p>
-              <ul className="flex flex-wrap gap-2">
+              <ul className="grid grid-cols-2 gap-2 [&>:last-child]:col-span-2 @lg:grid-cols-3 @lg:[&>:last-child]:col-span-1">
                 {finalCta.proof.map((p) => (
                   <li
                     key={p}
-                    className="rounded-xs border border-paper/25 px-3 py-2 text-[0.875rem] leading-none font-semibold whitespace-nowrap text-paper"
+                    className="flex min-h-11 items-center justify-center rounded-xs border border-paper/25 px-2 text-center text-[0.875rem] leading-none font-semibold whitespace-nowrap text-paper"
                   >
                     {p}
                   </li>

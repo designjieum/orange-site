@@ -1,4 +1,4 @@
-import { regions, seedWorks, workDetail, workTypes, type RegionKey, type Work, type WorkImage, type WorkTypeKey } from "../../lib/content";
+import { areas, seedWorks, workDetail, workTypes, type AreaKey, type Work, type WorkImage, type WorkTypeKey } from "../../lib/content";
 import type { Env } from "./env";
 
 export type PostRow = {
@@ -29,7 +29,7 @@ export function rowToWork(r: PostRow): Work {
   const photos = parse<WorkImage[]>(r.photos, []);
   return {
     id: String(r.id),
-    regionKey: (r.region as RegionKey) || null,
+    regionKey: (r.region as AreaKey) || null,
     place: r.place,
     business: r.business,
     work: r.work,
@@ -61,7 +61,7 @@ export const fallbackWorks = seedWorks;
 
 /* ---------- 관리자 글 검사 ---------- */
 export type PostInput = {
-  region: RegionKey | null;
+  region: AreaKey | null;
   place: string;
   business: string;
   work: string;
@@ -77,7 +77,7 @@ const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice
 
 export function parsePost(b: Record<string, unknown>): { ok: true; value: PostInput } | { ok: false; error: string } {
   const region = b.region == null || b.region === "" ? null : str(b.region, 20);
-  if (region !== null && !regions.some((r) => r.key === region)) return { ok: false, error: "지역을 다시 골라 주세요." };
+  if (region !== null && !areas.some((r) => r.key === region)) return { ok: false, error: "지역을 다시 골라 주세요." };
   const place = str(b.place, 40);
   const business = str(b.business, 30);
   const work = str(b.work, 40);
@@ -104,7 +104,7 @@ export function parsePost(b: Record<string, unknown>): { ok: true; value: PostIn
   return {
     ok: true,
     value: {
-      region: region as RegionKey | null,
+      region: region as AreaKey | null,
       place,
       business,
       work,

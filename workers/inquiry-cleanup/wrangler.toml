@@ -1,0 +1,14 @@
+# 문의함 자동 정리: 매일 새벽 3시(한국 시간) 접수일로부터 6개월이 지난 문의를 지운다.
+# 배포: npx wrangler deploy -c workers/inquiry-cleanup/wrangler.toml
+name = "orangead-inquiry-cleanup"
+main = "index.ts"
+compatibility_date = "2026-12-01"
+workers_dev = false # 외부에서 부를 수 있는 주소를 만들지 않는다
+
+[triggers]
+crons = ["0 18 * * *"] # UTC 18:00 = 한국 03:00
+
+[[d1_databases]]
+binding = "DB"
+database_name = "orangead"
+database_id = "f0b472d2-91ff-4a68-83bd-a1a073804667"

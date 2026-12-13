@@ -11,8 +11,8 @@ export function Footer() {
   return (
     <footer className="bg-paper pt-16 pb-[calc(88px+env(safe-area-inset-bottom))] md:pt-24 md:pb-16">
       <div className="container-x">
-        <div className="border border-ink/25">
-          <div className="grid lg:grid-cols-[1.1fr_2fr_1.2fr]">
+        <div className="min-w-0 border border-ink/25">
+          <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_2fr_1.2fr]">
             {/* 로고 */}
             <div className="flex flex-col gap-4 border-b border-ink/25 p-6 md:p-8 lg:border-r lg:border-b-0">
               <Logo />
@@ -21,11 +21,11 @@ export function Footer() {
             {/* 사업자 정보 */}
             <div className="border-b border-ink/25 p-6 md:p-8 lg:border-r lg:border-b-0">
               <p className="text-label font-bold tracking-[0.04em] text-teal-deep">{footer.infoTitle}</p>
-              <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-[0.9375rem] leading-[1.6]">
+              <dl className="mt-4 grid grid-cols-1 text-[0.9375rem] leading-[1.6] min-[426px]:grid-cols-[auto_1fr] min-[426px]:gap-x-6 min-[426px]:gap-y-2">
                 {footer.info.map((row) => (
                   <div key={row.label} className="contents">
                     <dt className="whitespace-nowrap text-ink/60">{row.label}</dt>
-                    <dd className="break-keep text-ink">
+                    <dd className="min-w-0 break-keep text-ink [overflow-wrap:anywhere] max-[425px]:mb-3 max-[425px]:last:mb-0">
                       {"href" in row && row.href ? (
                         <a href={row.href} className={linkCls}>
                           {row.value}

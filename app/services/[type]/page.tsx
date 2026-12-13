@@ -174,7 +174,6 @@ export default async function ServicePage({ params }: Props) {
                 ))}
               </ol>
               <p className="mt-6 max-w-[30em] text-[0.9375rem] leading-[1.7] text-pretty break-keep text-ink/70">{detail.diagram.caption}</p>
-              <p className="mt-2 text-[0.9375rem] leading-[1.7] text-ink/70">{sp.materialsNote}</p>
             </div>
           </div>
         </div>
@@ -218,10 +217,10 @@ export default async function ServicePage({ params }: Props) {
               <li key={s.key} className="bg-paper">
                 <Link
                   href={`/services/${s.key}`}
-                  className={`group flex min-h-16 items-center gap-3 px-4 py-3 text-[0.9375rem] font-semibold text-ink transition-colors ${hover} hover:bg-ink/4 hover:text-teal-deep`}
+                  className={`group flex h-full min-h-16 flex-col items-center justify-center gap-2 px-3 py-4 text-center text-[0.9375rem] font-semibold text-ink transition-colors lg:flex-row lg:justify-start lg:gap-3 lg:px-4 lg:py-3 lg:text-left ${hover} hover:bg-ink/4 hover:text-teal-deep`}
                 >
                   <ServiceIcon name={s.key} className="size-7 shrink-0 text-ink/70 transition-colors group-hover:text-teal-deep" />
-                  <span className="leading-[1.35] break-keep">{s.name}</span>
+                  <span className="leading-[1.35] text-balance break-keep">{s.name}</span>
                 </Link>
               </li>
             ))}

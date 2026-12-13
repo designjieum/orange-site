@@ -125,6 +125,16 @@ export const regions: { key: RegionKey; name: string }[] = [
   { key: "uijeongbu", name: "의정부" },
 ];
 
+/** 시공사례 분류용 지역: 지역 페이지가 있는 5곳 + 그 밖의 넓은 지역. null 은 '기타' */
+export type AreaKey = RegionKey | "seoul" | "gyeonggi" | "incheon";
+export const areas: { key: AreaKey; name: string }[] = [
+  ...regions,
+  { key: "seoul", name: "서울" },
+  { key: "gyeonggi", name: "경기" },
+  { key: "incheon", name: "인천" },
+];
+export const isRegionKey = (k: string | null | undefined): k is RegionKey => !!k && regions.some((r) => r.key === k);
+
 /* ---------- 헤더 메뉴 ---------- */
 export type NavItem = {
   label: string;
@@ -190,7 +200,7 @@ export const hero = {
       height: 1350,
       focusX: 0.5, // object-position 가로
       focusY: 0.4, // object-position 세로
-      sign: { x: 0.36, y: 0.14, w: 0.46, h: 0.11 },
+      sign: { x: 0.383, y: 0.126, w: 0.545, h: 0.155 }, // 실측: 간판 판 테두리 기준
     },
     mobile: {
       src: "/images/home/hero-bg-mobile.webp",
@@ -198,7 +208,7 @@ export const hero = {
       height: 810,
       focusX: 0.5,
       focusY: 0.5,
-      sign: { x: 0.12, y: 0.2, w: 0.76, h: 0.16 },
+      sign: { x: 0.037, y: 0.173, w: 0.926, h: 0.224 },
     },
     alt: "낮에 정면에서 본 상가 1층 매장과 외벽 간판",
   },
@@ -246,13 +256,13 @@ export const servicesSection = {
 
 /* ---------- 시공사례 (초기 데이터: 기존 홈페이지 실사 12장) ----------
  * 게시판을 연결하면 관리자에서 올린 글이 이 자리를 대신한다.
- * regionKey: 지역 페이지가 있는 5곳이면 키, 그 밖의 지역은 null (전체에만 표시)
+ * regionKey: 지역 페이지가 있는 5곳 또는 서울·경기·인천, 그 밖은 null (기타)
  * types: 서비스 9종 키, 9종에 없는 작업은 "etc"(기타)
  * pinned: 메인 고정 (날짜와 상관없이 탭 맨 앞). 정렬은 발행일 최신순
  */
 export type Work = {
   id: string;
-  regionKey: RegionKey | null;
+  regionKey: AreaKey | null;
   place: string;
   business: string;
   work: string;
@@ -277,10 +287,10 @@ export const seedWorks: Work[] = [
   { id: "7", regionKey: "dongducheon", place: "동두천", business: "식당", work: "갈바간판", types: ["galva"], image: workImage("03", "동두천 식당의 갈바간판") },
   { id: "6", regionKey: "uijeongbu", place: "의정부", business: "아이스크림", work: "BAR 타입 간판", types: ["etc"], image: workImage("04", "의정부 아이스크림 할인점의 BAR 타입 간판") },
   { id: "5", regionKey: "uijeongbu", place: "의정부 민락동", business: "헤어샵", work: "갈바간판", types: ["galva"], image: workImage("09", "의정부 민락동 헤어샵의 갈바간판") },
-  { id: "4", regionKey: null, place: "서울 가락동", business: "이자카야", work: "플렉스 간판", types: ["galva"], image: workImage("02", "서울 가락동 이자카야의 플렉스 간판") },
-  { id: "3", regionKey: null, place: "화성 동탄", business: "동물병원", work: "갈바간판", types: ["galva"], image: workImage("07", "화성 동탄 동물병원의 갈바간판") },
-  { id: "2", regionKey: null, place: "인천", business: "과일가게", work: "갈바간판", types: ["galva"], image: workImage("06", "인천 과일가게의 갈바간판") },
-  { id: "1", regionKey: null, place: "하남", business: "세차장", work: "경관조명", types: ["etc"], image: workImage("12", "하남 세차장 입구의 경관조명") },
+  { id: "4", regionKey: "seoul", place: "서울 가락동", business: "이자카야", work: "플렉스 간판", types: ["galva"], image: workImage("02", "서울 가락동 이자카야의 플렉스 간판") },
+  { id: "3", regionKey: "gyeonggi", place: "화성 동탄", business: "동물병원", work: "갈바간판", types: ["galva"], image: workImage("07", "화성 동탄 동물병원의 갈바간판") },
+  { id: "2", regionKey: "incheon", place: "인천", business: "과일가게", work: "갈바간판", types: ["galva"], image: workImage("06", "인천 과일가게의 갈바간판") },
+  { id: "1", regionKey: "gyeonggi", place: "하남", business: "세차장", work: "경관조명", types: ["etc"], image: workImage("12", "하남 세차장 입구의 경관조명") },
 ];
 
 /* ---------- 메인 · 최근 시공사례 ---------- */
@@ -469,7 +479,7 @@ export const privacyPage = {
     description: "오렌지애드컴퍼니 견적 문의 양식의 개인정보 수집 항목, 보관 기간, 국외 보관, 삭제 요청 방법을 안내합니다.",
   },
   effectiveLabel: "시행일",
-  effectiveDate: "[확인 필요: 시행일 (새 사이트 공개일)]",
+  effectiveDate: "2026년 12월 13일",
   tocLabel: "목차",
   sections: [
     {
@@ -741,7 +751,6 @@ export const servicePage = {
   cta: "카톡으로 견적 확인하기",
   fitsTitle: "이럴 때 맞아요",
   diagramLabel: "구조",
-  materialsNote: "[확인 필요: 주로 쓰는 자재]",
   worksTitle: (name: string) => `${name} 시공사례`,
   worksMore: { label: "시공사례 전체 보기", href: "/works" },
   worksFill: { label: "다른 시공사례 보기", text: "사례는 작업이 끝날 때마다 올려요. 비슷한 가게의 다른 간판도 둘러보세요.", href: "/works" },
@@ -831,7 +840,7 @@ export const faqPage = {
 export const workTitle = (w: Work) => `${w.business} ${w.work}`;
 export const workHref = (w: Work) => `/works/${w.id}`;
 export const workTypeName = (k: WorkTypeKey) => workTypes.find((t) => t.key === k)?.name ?? k;
-export const regionName = (k: RegionKey | null) => (k ? regions.find((r) => r.key === k)?.name ?? k : "그 외");
+export const regionName = (k: AreaKey | null) => (k ? (areas.find((r) => r.key === k)?.name ?? k) : "기타");
 
 export const worksPage = {
   title: "시공사례",
@@ -841,7 +850,7 @@ export const worksPage = {
     description: "양주·동두천·남양주·구리·의정부 간판 시공사례. 채널간판, 갈바·플렉스 간판, 어닝, 현수막 등 실제 현장 사진을 지역과 종류별로 볼 수 있어요.",
   },
   all: "전체",
-  other: "그 외",
+  other: "기타",
   regionLabel: "지역",
   typeLabel: "종류",
   count: (n: number) => `${n}건`,
@@ -943,7 +952,7 @@ export const adminPage = {
     makeCover: "대표로",
     removePhoto: "빼기",
     region: "지역",
-    otherRegion: "그 외",
+    otherRegion: "기타",
     place: "장소 표기",
     placeHint: "카드와 제목에 그대로 나와요. 예: 양주 옥정동",
     business: "업종",

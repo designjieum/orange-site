@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { ExternalLink, ImagePlus, Phone, Pin, Plus, X } from "lucide-react";
-import { adminPage as ap, regions, workTypes, type WorkImage, type WorkTypeKey } from "@/lib/content";
+import { adminPage as ap, areas, workTypes, type WorkImage, type WorkTypeKey } from "@/lib/content";
 
 const hover = "duration-(--duration-hover) ease-(--ease-snap)";
 const btn = `inline-flex min-h-11 items-center justify-center gap-2 rounded-sm px-4 text-[0.9375rem] font-semibold whitespace-nowrap transition-colors ${hover}`;
@@ -286,7 +286,7 @@ function PostEditor({ post, onClose }: { post: Post | null; onClose: (saved: boo
   const [saving, setSaving] = useState(false);
   const set = <K extends keyof Draft>(k: K, v: Draft[K]) => setD((x) => ({ ...x, [k]: v }));
 
-  const regionLabel = (k: string | null) => (k ? (regions.find((r) => r.key === k)?.name ?? "") : "");
+  const regionLabel = (k: string | null) => (k ? (areas.find((r) => r.key === k)?.name ?? "") : "");
   const pickRegion = (k: string | null) =>
     setD((x) => ({ ...x, region: k, place: !x.place || x.place === regionLabel(x.region) ? regionLabel(k) : x.place }));
 
@@ -394,8 +394,8 @@ function PostEditor({ post, onClose }: { post: Post | null; onClose: (saved: boo
         {/* 지역 */}
         <fieldset>
           <legend className={label}>{ap.editor.region}</legend>
-          <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-6">
-            {[...regions.map((r) => ({ key: r.key as string | null, name: r.name })), { key: null, name: ap.editor.otherRegion }].map((r) => (
+          <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-5">
+            {[...areas.map((r) => ({ key: r.key as string | null, name: r.name })), { key: null, name: ap.editor.otherRegion }].map((r) => (
               <button key={r.key ?? "other"} type="button" aria-pressed={d.region === r.key} onClick={() => pickRegion(r.key)} className={chip(d.region === r.key)}>
                 {r.name}
               </button>

@@ -317,6 +317,7 @@ export function QuoteForm({ variant = "full" }: { variant?: "full" | "compact" }
               type="radio"
               options={f.fields.place.options.map((o) => ({ key: o, name: o }))}
               value={v.place ? [v.place] : []}
+              grid="grid-cols-1 @min-[19rem]:grid-cols-2 @min-[19rem]:[&>:last-child]:col-span-2 @3xl:grid-cols-5 @3xl:[&>:last-child]:col-span-1"
               onChange={(keys) => set("place", keys[0] ?? "")}
             />
             <ChipGroup
@@ -325,6 +326,7 @@ export function QuoteForm({ variant = "full" }: { variant?: "full" | "compact" }
               type="radio"
               options={f.fields.existing.options.map((o) => ({ key: o, name: o }))}
               value={v.existing ? [v.existing] : []}
+              grid="grid-cols-1 @min-[19rem]:grid-cols-2 @3xl:grid-cols-4"
               onChange={(keys) => set("existing", keys[0] ?? "")}
             />
             <div className="grid gap-6 sm:grid-cols-2">

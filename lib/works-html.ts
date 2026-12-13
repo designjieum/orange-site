@@ -6,9 +6,10 @@
  * 그래서 화면 모양은 여기 한 곳만 고치면 된다. 이 파일은 브라우저·Next 전용 기능을 쓰지 않는다.
  */
 import {
+  areas,
+  isRegionKey,
   regionName,
   regionPage as rp,
-  regions,
   servicePage as sp,
   services,
   typePage as tp,
@@ -81,7 +82,7 @@ function axisOptions(axis: Axis, works: Work[]) {
   const present = new Set(axis === "region" ? works.map((w) => w.regionKey ?? "other") : works.flatMap((w) => w.types as string[]));
   const all =
     axis === "region"
-      ? [...regions.map((r) => ({ key: r.key as string, name: r.name })), { key: "other", name: wp.other }]
+      ? [...areas.map((r) => ({ key: r.key as string, name: r.name })), { key: "other", name: wp.other }]
       : workTypes.map((t) => ({ key: t.key as string, name: t.name }));
   return all.filter((o) => present.has(o.key));
 }
@@ -119,12 +120,12 @@ export function browserHtml(works: Work[], axes: Axis[], query: WorksQuery, base
       const chips = [{ key: "", name: wp.all }, ...opts[a]]
         .map((o) => {
           const active = (sel[a] ?? "") === o.key;
-          return `<li><a href="${esc(href({ ...sel, [a]: o.key || undefined, page: 1 }))}#works-list"${active ? ' aria-current="true"' : ""} class="inline-flex min-h-11 items-center rounded-xs border px-4 text-[0.9375rem] font-medium whitespace-nowrap transition-[background-color,border-color,color] ${hover} ${
+          return `<li><a href="${esc(href({ ...sel, [a]: o.key || undefined, page: 1 }))}#works-list"${active ? ' aria-current="true"' : ""} class="inline-flex min-h-11 items-center rounded-xs border px-3 text-[0.9375rem] font-medium whitespace-nowrap transition-[background-color,border-color,color] md:px-4 ${hover} ${
             active ? "border-ink bg-ink text-paper" : "border-ink/25 bg-paper text-ink hover:border-ink/50"
           }">${esc(o.name)}</a></li>`;
         })
         .join("");
-      return `<div class="grid gap-2 md:grid-cols-[4rem_1fr] md:items-start"><p class="text-label leading-[2.75rem] font-bold tracking-[0.04em] text-teal-deep">${label}</p><div class="-mx-(--gutter) overflow-x-auto px-(--gutter) md:mx-0 md:overflow-visible md:px-0"><ul class="flex w-max gap-2 md:w-auto md:flex-wrap">${chips}</ul></div></div>`;
+      return `<div class="grid gap-2 md:grid-cols-[4rem_1fr] md:items-start"><p class="text-label leading-[2.75rem] font-bold tracking-[0.04em] text-teal-deep">${label}</p><div class="chip-scroll -mx-(--gutter) overflow-x-auto px-(--gutter) md:mx-0 md:overflow-visible md:px-0"><ul class="flex w-max gap-2 md:w-auto md:flex-wrap">${chips}</ul></div></div>`;
     })
     .join("");
 
@@ -217,12 +218,14 @@ export function serviceWorksHtml(all: Work[], key: WorkTypeKey, limit: number) {
 export function homeWorksHtml(all: Work[]) {
   const tabs = [
     { key: "all", label: ws.allTab, items: all, more: null as null | { label: string; href: string } },
-    ...regions.map((r) => ({
+    ...areas.map((r) => ({
       key: r.key as string,
       label: r.name,
       items: all.filter((w) => w.regionKey === r.key),
-      more: { label: ws.regionMore(r.name), href: `/works/${r.key}` },
+      // 지역 페이지가 있는 5곳은 지역 페이지로, 그 밖은 사례 목록의 지역 조건으로
+      more: { label: ws.regionMore(r.name), href: isRegionKey(r.key) ? `/works/${r.key}` : `/works?region=${r.key}#works-list` },
     })),
+    { key: "other", label: wp.other, items: all.filter((w) => w.regionKey === null), more: { label: ws.regionMore(wp.other), href: "/works?region=other#works-list" } },
   ];
   const link = (label: string, href: string) =>
     `<a href="${esc(href)}" class="group inline-flex min-h-11 items-center gap-2 rounded-sm text-body font-semibold text-teal transition-colors ${hover} hover:text-paper">${esc(
@@ -234,7 +237,7 @@ export function homeWorksHtml(all: Work[]) {
       (t, i) =>
         `<button type="button" role="tab" id="works-tab-${t.key}" aria-selected="${i === 0}" aria-controls="works-panel-${t.key}" tabindex="${
           i === 0 ? 0 : -1
-        }" data-tab="${t.key}" class="group relative flex min-h-12 items-center justify-center text-[0.875rem] font-semibold whitespace-nowrap text-paper/60 transition-colors ${hover} hover:text-paper aria-selected:text-paper sm:text-[0.9375rem] lg:min-h-14 lg:justify-between lg:border-b lg:border-paper/15 lg:pr-1 lg:pl-4 lg:text-body"><span>${esc(
+        }" data-tab="${t.key}" class="group relative flex min-h-12 items-center justify-center border-b border-paper/15 text-[0.875rem] font-semibold whitespace-nowrap text-paper/60 transition-colors ${hover} hover:text-paper aria-selected:text-paper sm:text-[0.9375rem] lg:justify-between lg:pr-1 lg:pl-4 lg:text-body"><span>${esc(
           t.label,
         )}</span><span class="hidden font-mono text-label text-paper/40 tabular-nums group-aria-selected:text-teal lg:inline">${String(t.items.length).padStart(
           2,
@@ -274,13 +277,14 @@ export function homeWorksHtml(all: Work[]) {
     ws.more.href,
   )}</div><div role="tablist" aria-label="${esc(
     ws.tabsLabel,
-  )}" class="mt-10 grid grid-cols-6 border-b border-paper/20 lg:mt-12 lg:grid-cols-1 lg:border-t lg:border-b-0">${tabButtons}</div></div><div class="lg:col-span-9">${panels}</div></div>`;
+  )}" class="mt-10 grid grid-cols-5 lg:mt-12 lg:grid-cols-1 lg:border-t lg:border-paper/15">${tabButtons}</div></div><div class="lg:col-span-9">${panels}</div></div>`;
 }
 
 /* ---------- 사례 상세 ---------- */
 export function detailHtml(w: Work, all: Work[]) {
   const region = regionName(w.regionKey);
   const title = workTitle(w);
+  const local = isRegionKey(w.regionKey);
   const sameRegion = w.regionKey ? all.filter((x) => x.id !== w.id && x.regionKey === w.regionKey).slice(0, 3) : [];
   const mainType = w.types[0];
   const sameType = all.filter((x) => x.id !== w.id && x.types.includes(mainType) && !sameRegion.includes(x)).slice(0, 3);
@@ -288,7 +292,7 @@ export function detailHtml(w: Work, all: Work[]) {
 
   const crumbs = [
     `<li class="flex items-center gap-1"><a href="/works" class="inline-flex min-h-11 items-center rounded-sm transition-colors ${hover} hover:text-teal-deep">${wd.rootLabel}</a></li>`,
-    ...(w.regionKey
+    ...(local
       ? [
           `<li class="flex items-center gap-1">${chevronSmall}<a href="/works/${w.regionKey}" class="inline-flex min-h-11 items-center rounded-sm transition-colors ${hover} hover:text-teal-deep">${esc(region)}</a></li>`,
         ]
@@ -297,7 +301,7 @@ export function detailHtml(w: Work, all: Work[]) {
   ].join("");
 
   const rows: [string, string][] = [
-    [wd.rows.region, w.regionKey ? `<a href="/works/${w.regionKey}" class="${u}">${esc(w.place)}</a>` : esc(w.place)],
+    [wd.rows.region, local ? `<a href="/works/${w.regionKey}" class="${u}">${esc(w.place)}</a>` : esc(w.place)],
     [
       wd.rows.type,
       `<span class="flex flex-wrap gap-x-2">${w.types

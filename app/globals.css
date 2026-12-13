@@ -235,3 +235,15 @@
     transform: scale(1);
   }
 }
+
+/* 시공사례 조건 칩 (767px 이하): 옆으로 밀어 보는 줄. 스크롤바는 숨기고 오른쪽 끝을 흐리게 해 더 있다는 걸 알린다 */
+@media (max-width: 767px) {
+  .chip-scroll {
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
+  }
+  .chip-scroll::-webkit-scrollbar {
+    display: none;
+  }
+}
