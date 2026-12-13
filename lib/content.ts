@@ -4,16 +4,34 @@
  * [확인 필요] 표시가 있는 값은 사장님께 받은 실제 정보로 교체해 주세요.
  */
 
+/* ---------- 검색 결과 글자 수 (네이버 서치어드바이저 기준) ---------- */
+// 페이지 제목 40자 이내, 페이지 설명 80자 이내
+export const META_LIMIT = { title: 40, description: 80 };
+
+// 최신 사례 이름을 넣는 설명: 80자를 넘지 않는 만큼만 사례 이름을 넣는다
+function fitList(build: (list: string) => string, items: string[]): string {
+  for (let n = items.length; n > 0; n--) {
+    const text = build(items.slice(0, n).join(", "));
+    if (text.length <= META_LIMIT.description) return text;
+  }
+  return "";
+}
+
+// 후보 중 글자 수 안에 드는 첫 문구 (모두 넘으면 마지막 후보)
+function firstFit(max: number, candidates: string[]): string {
+  return candidates.find((c) => c.length <= max) ?? candidates[candidates.length - 1];
+}
+
 /* ---------- 기본 정보 ---------- */
 export const site = {
   name: "오렌지애드컴퍼니",
   shortName: "오렌지애드",
   category: "간판 · 현수막 · 인쇄물",
-  // 검색 결과 제목 (60자 이내 권장)
-  title: "양주 간판 제작·시공 오렌지애드컴퍼니 | 의정부·동두천·남양주·구리·서울·경기·인천",
-  // 검색 결과 설명 (80~120자 권장. 앞 40자 안에 지역·업종·핵심 행동을 넣는다)
+  // 검색 결과 제목 (40자 이내)
+  title: "양주 간판 제작·시공 오렌지애드컴퍼니 | 남양주·서울·경기·인천",
+  // 검색 결과 설명 (80자 이내. 앞쪽에 지역·업종·핵심 행동을 넣는다)
   description:
-    "양주 간판 제작·시공 업체 오렌지애드컴퍼니. 채널간판, 간판 천갈이, 갈바·플렉스, 지주간판, 어닝, 현수막, 인쇄물까지 직접 만들고 달아요. 양주·동두천·남양주·구리·의정부와 서울·경기·인천 시공. 가게 사진을 카톡으로 보내주시면 당일 회신해 드려요.",
+    "양주 간판 제작·시공 오렌지애드컴퍼니. 채널간판·천갈이·갈바·어닝·현수막·인쇄물, 서울·경기·인천 시공. 사진을 카톡으로 보내면 당일 회신해요.",
   // 카카오톡·SNS 공유 시 제목/설명
   shareTitle: "가게 앞 사진 한 장이면, 간판 견적이 시작돼요 | 오렌지애드컴퍼니",
   shareDescription: "양주·동두천·남양주·구리·의정부, 서울·경기·인천 간판 제작 시공. 사진을 카톡으로 보내주시면 당일 회신해 드려요.",
@@ -475,7 +493,7 @@ export const contactPage = {
   description: "적어주신 내용이 정리돼서 복사되고, 카톡 상담창으로 바로 이어져요.",
   meta: {
     title: "견적 문의 | 오렌지애드컴퍼니",
-    description: `간판·현수막·인쇄물 무료 견적 문의. 양식을 채우고 카톡으로 가게 사진을 보내주시면 당일 회신해 드려요. 전화 ${contact.phone}, ${contact.hours}.`,
+    description: `간판·현수막·인쇄물 무료 견적 문의. 가게 사진을 카톡으로 보내주시면 당일 회신해 드려요. 전화 ${contact.phone}.`,
   },
 };
 
@@ -777,7 +795,7 @@ export const servicePage = {
   meta: {
     title: (name: string) => `양주 ${name} 제작·시공 | 오렌지애드컴퍼니`,
     description: (name: string, summary: string) =>
-      `${summary} 양주·동두천·남양주·구리·의정부와 서울·경기·인천 ${name} 제작·시공. 가게 사진을 카톡으로 보내주시면 당일 견적을 알려드려요.`,
+      `${summary} 양주·의정부와 수도권 ${name} 제작·시공. 사진을 보내주시면 당일 견적을 드려요.`,
   },
   other: "다른 서비스",
 };
@@ -791,7 +809,7 @@ export const servicesIndex = {
   detail: "자세히 보기",
   meta: {
     title: "간판 · 현수막 · 인쇄물 서비스 | 오렌지애드컴퍼니",
-    description: "채널간판, 간판 천갈이, 갈바·플렉스 간판, 현수막, 시트·실사출력, 지주간판, 아크릴·스카시, 어닝, 인쇄물까지. 양주·동두천·남양주·구리·의정부와 서울·경기·인천 간판 제작·시공.",
+    description: "채널간판, 천갈이, 갈바·플렉스, 현수막, 시트, 지주간판, 아크릴, 어닝, 인쇄물까지. 양주·의정부·서울·경기·인천 간판 제작·시공.",
   },
   band: {
     title: "어떤 간판이 맞을지 모르겠다면,",
@@ -839,7 +857,7 @@ export const faqPage = {
   description: "카톡으로 많이 물어보시는 질문을 모았어요. 찾는 답이 없으면 편하게 물어보세요.",
   meta: {
     title: "간판 견적·가격·제작 기간 자주 묻는 질문 | 오렌지애드컴퍼니",
-    description: "간판 견적은 무료인지, 제작 기간은 얼마나 걸리는지, 기존 간판을 다시 쓸 수 있는지, 어느 지역까지 시공하는지. 양주·의정부·서울·경기·인천 간판 제작 FAQ.",
+    description: "간판 견적 비용, 제작 기간, 기존 간판 재사용, 시공 지역까지. 양주·의정부·서울·경기·인천 간판 제작에 자주 묻는 질문이에요.",
   },
   navLabel: "분류 바로가기",
   band: {
@@ -862,7 +880,7 @@ export const worksPage = {
   description: "여기 있는 사진은 모두 실제 시공 현장이에요. 지역과 종류로 골라 보세요.",
   meta: {
     title: "간판 시공사례 | 양주·의정부·서울·인천 현장 사진 | 오렌지애드컴퍼니",
-    description: "양주·동두천·남양주·구리·의정부와 서울·경기·인천 간판 시공사례. 채널간판, 갈바·플렉스 간판, 어닝, 현수막 등 실제 현장 사진을 지역과 종류별로 볼 수 있어요.",
+    description: "양주·의정부·동두천과 서울·경기·인천 간판 시공사례. 채널간판, 갈바, 어닝, 현수막 등 실제 현장 사진을 지역·종류별로 볼 수 있어요.",
   },
   all: "전체",
   other: "기타",
@@ -888,7 +906,8 @@ export const regionPage = {
     title: (name: string) => `${name} 간판 제작·시공 사례 | 오렌지애드컴퍼니`,
     description: (name: string, latest: string[]) =>
       latest.length
-        ? `${name} 간판 시공사례: ${latest.join(", ")}. 오렌지애드컴퍼니가 직접 제작·시공한 현장 사진이에요.`
+        ? fitList((list) => `${name} 간판 시공사례: ${list}. 오렌지애드컴퍼니가 직접 제작·시공한 현장 사진이에요.`, latest) ||
+          `${name} 간판 시공사례. 오렌지애드컴퍼니가 직접 제작·시공한 현장 사진이에요.`
         : `${name} 간판 제작·시공 상담. 가게 사진 한 장으로 견적을 시작해요.`,
   },
   empty: {
@@ -915,7 +934,8 @@ export const typePage = {
     title: (name: string) => `${name} 시공사례 | 오렌지애드컴퍼니`,
     description: (name: string, latest: string[]) =>
       latest.length
-        ? `${name} 시공사례: ${latest.join(", ")}. 양주·의정부·서울·경기·인천 등 실제 현장 사진이에요.`
+        ? fitList((list) => `${name} 시공사례: ${list}. 양주·의정부·서울·경기·인천 등 실제 현장 사진이에요.`, latest) ||
+          `${name} 시공사례. 양주·의정부·서울·경기·인천 등 실제 현장 사진이에요.`
         : `${name} 시공사례를 정리하고 있어요. 가게 사진 한 장으로 견적을 시작해요.`,
   },
   serviceLink: (name: string) => `${name} 자세히 보기`,
@@ -933,8 +953,19 @@ export const workDetail = {
   sameType: (name: string) => `다른 ${name} 사례`,
   back: "시공사례 전체 보기",
   meta: {
-    title: (w: Work) => `${w.place} ${w.business} ${w.work} | 오렌지애드컴퍼니 시공사례`,
-    description: (w: Work) => `${w.place} ${w.business} 매장의 ${w.work} 시공사례예요. 오렌지애드컴퍼니가 직접 제작·시공했어요.`,
+    // 이름이 길어 40자·80자를 넘으면 뒤쪽 꼬리말부터 줄인다
+    title: (w: Work) =>
+      firstFit(META_LIMIT.title, [
+        `${w.place} ${w.business} ${w.work} | 오렌지애드컴퍼니 시공사례`,
+        `${w.place} ${w.business} ${w.work} | 오렌지애드컴퍼니`,
+        `${w.place} ${w.business} ${w.work} | 오렌지애드`,
+        `${w.business} ${w.work} | 오렌지애드`,
+      ]),
+    description: (w: Work) =>
+      firstFit(META_LIMIT.description, [
+        `${w.place} ${w.business} 매장의 ${w.work} 시공사례예요. 오렌지애드컴퍼니가 직접 제작·시공했어요.`,
+        `${w.place} ${w.business} 매장의 ${w.work} 시공사례예요.`,
+      ]),
   },
 };
 
