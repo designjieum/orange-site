@@ -1,0 +1,15 @@
+# Cloudflare Pages 설정 (저장소에 함께 둔다. 비밀값은 넣지 않는다)
+# D1: orangead (APAC 지역, 2026-12-13 생성)
+name = "orangead"
+pages_build_output_dir = "out"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "orangead"
+database_id = "f0b472d2-91ff-4a68-83bd-a1a073804667"
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "orangead-media"

@@ -1,7 +1,19 @@
 import type { Metadata, Viewport } from "next";
+import { IBM_Plex_Mono } from "next/font/google";
 import { MotionProvider } from "@/components/MotionProvider";
+import { Footer } from "@/components/layout/Footer";
+import { Header } from "@/components/layout/Header";
+import { MobileBar } from "@/components/layout/MobileBar";
 import { site } from "@/lib/content";
 import "./globals.css";
+
+// 치수 숫자 · 영문 라벨 전용 (한글은 Pretendard)
+const plexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  display: "swap",
+  variable: "--font-plex-mono",
+});
 
 const ogImage = { url: site.ogImage.src, width: 1200, height: 630, alt: site.ogImage.alt, type: "image/jpeg" };
 
@@ -56,12 +68,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b0b0c",
+  themeColor: "#f5f3ec",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ko">
+    <html lang="ko" className={plexMono.variable}>
       <head>
         <link rel="preconnect" href="https://cdn.jsdelivr.net" crossOrigin="anonymous" />
         <link
@@ -70,7 +82,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
       </head>
       <body className="font-sans antialiased">
-        <MotionProvider>{children}</MotionProvider>
+        <MotionProvider>
+          <Header />
+          <main>{children}</main>
+          <Footer />
+          <MobileBar />
+        </MotionProvider>
       </body>
     </html>
   );
